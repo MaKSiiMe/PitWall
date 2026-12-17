@@ -11,7 +11,7 @@ services:
   trackmania:
     # Pinned version; .github/workflows/trackmania-image.yml opens a PR when Evo publishes a
     # newer one. Image docs: https://github.com/EvoTM/docker-trackmania
-    image: evoesports/trackmania:2026-05-16
+    image: evoesports/trackmania:2026-12-15
     container_name: trackmania
     restart: unless-stopped
     ports:
@@ -41,9 +41,12 @@ services:
       TM_GAME_SETTINGS: ${TM_GAME_SETTINGS:-default.txt}
     volumes:
       - tm-userdata:/server/UserData
+    # Peak working set 440 MB over 30 days (Prometheus, 17/12/2026). Swap equal to the limit = none.
+    mem_limit: 768m
+    memswap_limit: 768m
 
   pitwall:
-    image: ghcr.io/maksiime/pitwall:sha-a294e0e
+    image: ghcr.io/maksiime/pitwall:sha-bd04815
     container_name: pitwall
     restart: unless-stopped
     depends_on:
@@ -89,6 +92,9 @@ services:
     volumes:
       - pitwall-data:/data
       - tm-userdata:/tm-userdata
+    # Peak working set 15 MB over 30 days (Prometheus, 17/12/2026).
+    mem_limit: 128m
+    memswap_limit: 128m
 
 volumes:
   tm-userdata:
