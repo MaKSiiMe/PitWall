@@ -11,7 +11,7 @@ services:
   trackmania:
     # Pinned version; .github/workflows/trackmania-image.yml opens a PR when Evo publishes a
     # newer one. Image docs: https://github.com/EvoTM/docker-trackmania
-    image: evoesports/trackmania:2026-05-16
+    image: evoesports/trackmania:2026-12-15
     container_name: trackmania
     restart: unless-stopped
     ports:
